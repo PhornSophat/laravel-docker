@@ -21,6 +21,9 @@ class CategoryController extends Controller
      */
     public function createCategory(Request $request)
     {
+        // Authorization: Check if user has permission to create categories
+        abort_unless(auth()->user()->can('category.create'), 403, 'Unauthorized to create categories');
+
         // Using Mass Assignment to create a record
         $category = Category::create([
             'name' => $request->name
@@ -47,6 +50,9 @@ class CategoryController extends Controller
      */
     public function updateCategory(Request $request, $categoryId)
     {
+        // Authorization: Check if user has permission to update categories
+        abort_unless(auth()->user()->can('category.update'), 403, 'Unauthorized to update categories');
+
         $category = Category::findOrFail($categoryId);
         $category->update($request->all());
 
@@ -61,6 +67,9 @@ class CategoryController extends Controller
      */
     public function deleteCategory($categoryId)
     {
+        // Authorization: Check if user has permission to delete categories
+        abort_unless(auth()->user()->can('category.delete'), 403, 'Unauthorized to delete categories');
+
         $category = Category::findOrFail($categoryId);
         $category->delete();
 

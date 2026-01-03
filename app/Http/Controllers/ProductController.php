@@ -21,6 +21,9 @@ class ProductController extends Controller
      */
     public function createProduct(Request $request)
     {
+        // Authorization: Check if user has permission to create products
+        abort_unless(auth()->user()->can('products.create'), 403, 'Unauthorized to create products');
+
         // Simple validation to ensure data is correct
         $validated = $request->validate([
             'name' => 'required|string',
@@ -48,6 +51,9 @@ class ProductController extends Controller
      */
     public function updateProduct(Request $request, $productId)
     {
+        // Authorization: Check if user has permission to update products
+        abort_unless(auth()->user()->can('products.update'), 403, 'Unauthorized to update products');
+
         $product = Product::findOrFail($productId);
         $product->update($request->all());
 
@@ -59,6 +65,9 @@ class ProductController extends Controller
      */
     public function deleteProduct($productId)
     {
+        // Authorization: Check if user has permission to delete products
+        abort_unless(auth()->user()->can('products.delete'), 403, 'Unauthorized to delete products');
+
         $product = Product::findOrFail($productId);
         $product->delete();
 
